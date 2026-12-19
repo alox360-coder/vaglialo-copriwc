@@ -1,0 +1,8 @@
+{
+  "appId": "vaglialo.copriwc",
+  "appName": "VagliALO copriWC",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
+}

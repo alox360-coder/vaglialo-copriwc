@@ -1,0 +1,19 @@
+node_modules/
+dist/
+# chiave di firma e password: MAI nel repository
+*.jks
+*.keystore
+keystore.properties
+*.base64.txt
+# dati interni (codici e prezzi fornitori)
+www/db-interno.json
+data/
+# build Android
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/local.properties
+.idea/
+*.iml
+.DS_Store

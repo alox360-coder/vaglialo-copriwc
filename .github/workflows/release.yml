@@ -1,0 +1,81 @@
+# Rilascio: quando crei un tag "v1.2.3" (o lanci a mano il workflow) compila
+# l'app firmata per Google Play (.aab) e l'APK firmato, e li pubblica nella
+# pagina Releases del repository. Se è presente il secret PLAY_SERVICE_ACCOUNT_JSON
+# carica anche l'.aab su Google Play nel canale scelto (test interno di default).
+#
+# Secrets da impostare in Settings > Secrets and variables > Actions:
+#   KEYSTORE_BASE64     contenuto del file vaglialo-upload.jks.base64.txt
+#   KEYSTORE_PASSWORD   password della chiave (in keystore.properties)
+#   KEY_ALIAS           vaglialo
+#   KEY_PASSWORD        uguale a KEYSTORE_PASSWORD
+#   PLAY_SERVICE_ACCOUNT_JSON  (facoltativo) per il caricamento automatico su Play
+name: Rilascio
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versione (es. 1.0.1)'
+        required: true
+      track:
+        description: 'Canale Google Play (internal, alpha = test chiuso, production)'
+        default: internal
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Numero di versione
+        id: v
+        run: |
+          V="${{ github.event.inputs.version }}"; [ -z "$V" ] && V="${GITHUB_REF_NAME#v}"
+          IFS=. read -r MA MI PA <<< "$V"
+          echo "name=$V" >> "$GITHUB_OUTPUT"
+          echo "code=$((MA*10000 + MI*100 + PA))" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-36 build-tools;36.0.0
+      - run: npm ci
+      - run: npm run android:sync
+      - name: Chiave di firma
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Compila AAB e APK firmati
+        env:
+          VAGLIALO_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          VAGLIALO_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          VAGLIALO_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          VAGLIALO_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          VAGLIALO_VERSION_NAME: ${{ steps.v.outputs.name }}
+          VAGLIALO_VERSION_CODE: ${{ steps.v.outputs.code }}
+        run: |
+          cd android && ./gradlew bundleRelease assembleRelease --no-daemon
+          mkdir -p ../out
+          cp app/build/outputs/bundle/release/app-release.aab ../out/VagliALO-copriWC-${{ steps.v.outputs.name }}.aab
+          cp app/build/outputs/apk/release/app-release.apk ../out/VagliALO-copriWC-${{ steps.v.outputs.name }}.apk
+      - name: Pubblica nella pagina Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.name }}
+          name: VagliALO copriWC ${{ steps.v.outputs.name }}
+          files: out/*
+          body: |
+            Scarica **VagliALO-copriWC-${{ steps.v.outputs.name }}.apk** per installare l'app direttamente sul telefono Android.
+            Il file .aab è quello per Google Play.
+      - name: Carica su Google Play
+        if: env.PLAY_JSON != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: vaglialo.copriwc
+          releaseFiles: out/*.aab
+          track: ${{ github.event.inputs.track || 'internal' }}
+          status: completed

@@ -1,0 +1,23 @@
+{
+  "name": "vaglialo-copriwc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vagliatore per individuare il sedile WC compatibile (web + Android)",
+  "scripts": {
+    "db": "python3 tools/build_db.py",
+    "serve": "npx http-server www -p 8080",
+    "android:init": "npx cap add android",
+    "android:sync": "npm run app:web && npx cap sync android",
+    "android:open": "npx cap open android",
+    "app:web": "rm -rf dist && cp -r www dist && rm -f dist/db-interno.json",
+    "android:release": "npm run android:sync && cd android && ./gradlew bundleRelease assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/core": "^8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/assets": "^3.0.5"
+  }
+}

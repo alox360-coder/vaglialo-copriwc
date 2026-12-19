@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>VagliALO copriWC</title>
+<meta name="claude:search" content="VagliALO copriWC, vagliatore per trovare il sedile WC compatibile in tre passi: scelta della sagoma tra 10 forme disegnate, misure del vaso (larghezza, fori-punta, interasse) e tipo di fissaggio della cerniera. Include ricerca per casa ceramica e modello, misura da foto e registro dei codici articolo e cerniere interni. Interfaccia scura grafite con accento lime e font Urbanist, simile a un configuratore tecnico moderno.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17191c">
+<style id="font-app">@font-face{font-family:Urbanist;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/urbanist-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Urbanist;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/urbanist-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Urbanist;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/urbanist-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Urbanist;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/urbanist-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Urbanist;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/urbanist-latin-800-normal.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:dark;--bg:#17191c;--ink:#f3f4f1;--mute:#a6ab9f;--line:#34383d;--soft:#202327;--card:#23262a;--acc:#c6f432;--accbg:#2c3612;--ok:#c6f432;--warn:#f2b066}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Urbanist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Urbanist,system-ui,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#111315;color:var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;padding-top:22px}
+header h1{font-size:clamp(30px,5vw,44px);display:flex;align-items:center;gap:12px}header h1 b{color:var(--acc);font-weight:800}header h1 small{font-size:.42em;font-weight:600;color:var(--mute);align-self:flex-end;margin-bottom:.45em}
+header p{margin:6px 0 16px;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--acc);opacity:1;font-weight:800}
+</style>
+<header>
+  <div class="wrap">
+    <div>
+      <h1><svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#c6f432"/><path d="M30 24H78Q82 24 82 28V48C82 67 70 80 54 80C38 80 26 67 26 48V28Q26 24 30 24Z" fill="none" stroke="#17191c" stroke-width="10" stroke-linejoin="round"/><path d="M74 74L96 96" stroke="#17191c" stroke-width="12" stroke-linecap="round"/></svg><span>Vagli<b>ALO</b></span><small>copriWC</small></h1>
+      <p id="stats">Caricamento del database…</p>
+    </div>
+    <nav>
+      <a href="#vaglia">Vaglio in 3 passi</a>
+      <a href="#modello">Per modello</a>
+      <a href="#foto">Misura da foto</a>
+      <a href="#codici">Codici</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 60px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--soft);border-radius:22px;padding:20px}
+.panel h2{font-size:24px;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 12px}
+label{display:block;font-weight:500;font-size:14px;margin:12px 0 6px}
+input[type=text],input[type=number],input[type=search],select{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.btn.shop{text-decoration:none}
+/* app Android a tutto schermo: spazio per barra di stato e barra di navigazione */
+html{padding:var(--safe-area-inset-top,0px) var(--safe-area-inset-right,0px) var(--safe-area-inset-bottom,0px) var(--safe-area-inset-left,0px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--acc);color:#17191c;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:44px}
+.step{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.step:first-child{margin-top:0}
+.step b{flex:none;width:32px;height:32px;border-radius:10px;background:var(--acc);color:#17191c;display:grid;place-items:center;font-size:15px}
+.step h2{font-size:22px;margin:0;flex:1}
+.step span{font-size:13px;color:var(--mute);white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.tile{border:1.5px solid transparent;background:var(--bg);border-radius:12px;padding:6px 4px 8px;cursor:pointer;text-align:center;font-size:12px;line-height:1.2;min-height:44px}
+.tile svg{display:block;width:100%;height:52px;margin-bottom:4px}
+.tile[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#17191c;font-weight:800;--bar:#17191c}.tile[aria-pressed=true] small{color:#3a4010}
+.tile small{display:block;color:var(--mute);font-weight:400;margin-top:2px}
+.fix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fix .tile{text-align:left;padding:8px 10px}
+.fix svg{height:46px}
+.switch{display:flex;align-items:center;gap:10px;font-size:14px;margin:14px 0 0;cursor:pointer}
+.switch input{width:20px;height:20px}
+</style>
+<main class="wrap">
+
+<section data-view="vaglia">
+  <div class="grid">
+    <form class="panel" id="wiz">
+      <div class="step"><b>1</b><h2>Sagoma del vaso</h2><span id="c1"></span></div>
+      <p class="hint">Guarda il vaso dall'alto, senza sedile, e scegli la forma più vicina.</p>
+      <div class="tiles" id="forme"></div>
+
+      <div class="step"><b>2</b><h2>Misure</h2><span id="c2"></span></div>
+      <svg viewBox="0 0 330 156" style="width:100%;height:auto;max-height:150px" aria-label="Schema delle misure">
+        <ellipse cx="150" cy="86" rx="62" ry="56" fill="none" stroke="currentColor" stroke-width="3"/>
+        <ellipse cx="150" cy="90" rx="36" ry="38" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="2"/>
+        <rect x="100" y="20" width="100" height="14" rx="4" fill="currentColor" fill-opacity=".15"/>
+        <circle cx="122" cy="27" r="4" fill="var(--acc)"/><circle cx="178" cy="27" r="4" fill="var(--acc)"/>
+        <line x1="122" y1="12" x2="178" y2="12" stroke="var(--acc)" stroke-width="2"/><text x="150" y="9" text-anchor="middle" font-size="11" fill="var(--acc)">Z interasse fori</text>
+        <line x1="88" y1="150" x2="212" y2="150" stroke="var(--acc)" stroke-width="2"/><text x="150" y="146" text-anchor="middle" font-size="11" fill="var(--acc)">X larghezza</text>
+        <line x1="236" y1="27" x2="236" y2="142" stroke="var(--acc)" stroke-width="2"/><text x="242" y="88" font-size="11" fill="var(--acc)">Y fori→punta</text>
+      </svg>
+      <div class="row3">
+        <div><label for="mx">X larghezza</label><input id="mx" type="number" step="0.1" inputmode="decimal" placeholder="cm"></div>
+        <div><label for="my">Y fori→punta</label><input id="my" type="number" step="0.1" inputmode="decimal" placeholder="cm"></div>
+        <div><label for="mz">Z interasse</label><input id="mz" type="number" step="0.1" inputmode="decimal" placeholder="cm"></div>
+      </div>
+      <label for="tol">Tolleranza</label>
+      <select id="tol"><option value="0.5">Stretta (±0,5 cm)</option><option value="1" selected>Normale (±1 cm)</option><option value="1.5">Larga (±1,5 cm)</option></select>
+      <label for="vbrand">Casa ceramica, se la conosci</label>
+      <select id="vbrand"><option value="">Non la so</option></select>
+      <p class="hint" style="margin:6px 0 0">Spesso è stampata sul vaso, dietro o sotto il bordo. Riduce molto i risultati: tanti vasi hanno misure quasi uguali.</p>
+
+      <div class="step"><b>3</b><h2>Fissaggio cerniera</h2><span id="c3"></span></div>
+      <div class="fix" id="fix"></div>
+
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="reset">Ricomincia</button>
+        <button class="btn ghost" type="button" id="share">Copia scheda</button>
+      </div>
+      <p class="hint" id="shareMsg" style="margin-top:10px"></p>
+    </form>
+    <div id="res"></div>
+  </div>
+</section>
+
+<section data-view="modello">
+  <div class="grid">
+    <div class="panel">
+      <h2>Cerca per modello</h2>
+      <p class="hint">Il nome del vaso è spesso stampato sulla ceramica, dietro o sotto il sedile.</p>
+      <label for="q">Modello o casa ceramica</label>
+      <input id="q" type="search" placeholder="es. Tesi, Selnova, Pozzi Ginori" autocomplete="off">
+      <label for="brand">Filtra per casa ceramica</label>
+      <select id="brand"><option value="">Tutte</option></select>
+      <div id="sugg" class="chips" style="margin-top:14px"></div>
+    </div>
+    <div id="resModel"></div>
+  </div>
+</section>
+
+<style>
+.card{border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;margin-bottom:12px;background:var(--card)}
+.card header{background:none;color:inherit;display:flex;gap:12px;align-items:flex-start}
+.card header svg{flex:none;width:46px;height:54px;color:var(--ink)}
+.card h3{font-size:21px}
+.code{font:800 15px/1.2 Urbanist,sans-serif;color:var(--acc);letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:14px;margin:6px 0 8px}
+.meta b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accbg);color:var(--acc);margin:2px 4px 2px 0}
+.tag.warn{background:#3a2a12;color:var(--warn)}
+.tag.ok{background:var(--acc);color:#17191c}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
+.fit div{background:#2b2f34;border-radius:10px;padding:7px 10px;font-size:13px}
+.fit strong{display:block;font-size:16px}
+.fit small{color:var(--mute)}
+.models{font-size:13px;color:var(--mute);margin-top:8px}
+.int{font-size:12px;color:var(--mute);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.int[hidden]{display:none}
+.big{font-size:22px;font-weight:800}
+.sec{font-size:20px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;border-top:0}
+.more{display:block;width:100%;margin-top:6px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+.howto{margin-bottom:16px}
+.vasi ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}.vg{display:flex;flex-wrap:wrap;gap:6px}.vg [hidden]{display:none!important}.vg .vaso{width:auto;display:inline-block;padding:6px 10px;font-size:14px}
+.fgrp{border-top:1px solid var(--line);padding:10px 0 4px}.fgrp:first-of-type{border-top:0}.fgh{display:flex;align-items:center;gap:10px;margin:0 0 6px}.fgh svg{flex:none;width:28px;height:34px}.fgh span{flex:1}.fgh em{font-style:normal}
+.vaso{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.vaso:hover{border-color:var(--acc)}.vaso svg{flex:none;width:30px;height:36px}.vaso span{flex:1}.vaso small{display:block;color:var(--mute);font-size:13px}.vaso em{font-style:normal;flex:none}
+.aibox{margin-top:14px;padding:14px;border:1.5px solid var(--acc);border-radius:14px}
+.aiout{white-space:pre-line;margin:10px 0 0;font-size:15px}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hgrid figure{margin:0}
+.fig{border-radius:16px;overflow:hidden;border:1.5px solid var(--line);background:var(--soft);aspect-ratio:9/10}
+.fig svg{display:block;width:100%;height:100%}
+.hgrid figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.4}
+.hgrid figcaption b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#17191c;margin-right:6px;font-size:13px}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}}
+</style>
+
+<section data-view="foto">
+  <div class="panel howto">
+    <h2>Come fare la foto</h2>
+    <div class="hgrid">
+      <figure><div class="fig" data-ex="posa"></div><figcaption><b>1</b> Togli il sedile e misura col metro la distanza tra i centri dei due fori della cerniera.</figcaption></figure>
+      <figure><div class="fig" data-ex="confronto"></div><figcaption><b>2</b> Scatta dall'alto, con il telefono parallelo al pavimento e il vaso intero nell'inquadratura.</figcaption></figure>
+      <figure><div class="fig" data-ex="guida"></div><figcaption><b>3</b> Trascina i 5 punti: i due fori della cerniera, la punta, i due bordi più larghi. Poi scrivi la misura presa.</figcaption></figure>
+    </div>
+    <p class="hint" style="margin:10px 0 0">Illustrazioni ricostruite a scopo di esempio. Nella foto non serve nessun oggetto: niente fogli, carte o documenti.</p>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h2>Misura da foto</h2>
+      <p class="hint">Fotografa il vaso dall'alto, con il sedile tolto. Non serve nessun oggetto nella foto: basta <b>una misura presa col metro</b>, di solito l'interasse dei fori della cerniera. Le altre misure le ricava l'app dalle proporzioni.</p>
+      <label for="refVal">Misura presa col metro</label>
+      <div class="row3" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+        <select id="refKind" aria-label="Quale misura">
+          <option value="Z">Interasse fori (consigliato)</option>
+          <option value="X">Larghezza massima</option>
+          <option value="Y">Dai fori alla punta</option>
+        </select>
+        <input id="refVal" type="text" inputmode="decimal" autocomplete="off" placeholder="cm, es. 15,5">
+      </div>
+      <label for="pic">Foto del vaso</label>
+      <input id="pic" type="file" accept="image/*" capture="environment">
+      <button class="btn ghost" type="button" id="demo" style="margin-top:10px">Prova con la foto di esempio</button>
+      <div id="aiBox" class="aibox" hidden>
+        <button class="btn" type="button" id="aiBtn">Riconosci con l'IA</button>
+        <p class="hint" style="margin:8px 0 0">L'IA guarda la foto, propone la forma, mette i 5 punti e legge l'eventuale marchio. Tu controlli e scrivi la misura col metro.</p>
+        <p id="aiOut" class="aiout" aria-live="polite"></p>
+      </div>
+      <p class="hint" style="margin-top:16px"><b>Trascina i 5 punti</b> al loro posto: <span style="color:#c6f432">1-2 centri dei fori</span>, <span style="color:#ff5a3c">3 punta</span>, <span style="color:#2de1c2">4-5 bordi nel punto più largo</span>. Mentre trascini compare una lente.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" type="button" id="undo">Rimetti i punti</button>
+        <button class="btn" type="button" id="useM" disabled>Usa queste misure</button>
+      </div>
+      <p id="photoOut" class="big" style="margin:16px 0 0"></p>
+      <div id="photoMatch" aria-live="polite" style="margin-top:12px"></div>
+      <p class="hint" style="margin-top:12px">La misura su foto è una stima: tieni il telefono parallelo al pavimento, sopra il centro del vaso. Il contorno verde è il bordo trovato nella foto: se segue male il vaso, sposta i punti 3, 4 e 5 esattamente sul bordo esterno.</p>
+    </div>
+    <div class="cvwrap"><canvas id="cv" style="width:100%;border-radius:16px;background:var(--soft);touch-action:none;cursor:crosshair" width="900" height="700"></canvas></div>
+  </div>
+</section>
+
+<section data-view="codici">
+  <div class="panel">
+    <h2>Codici articolo e cerniere</h2>
+    <p class="hint" id="codInfo"></p>
+    <label class="switch"><input type="checkbox" id="intToggle"> Mostra riferimenti fornitore (solo uso interno)</label>
+    <div class="row3" style="margin-top:8px">
+      <div style="grid-column:span 2"><label for="cq">Cerca codice o nome</label><input id="cq" type="search" placeholder="es. SW-F7, TESI, CR-C"></div>
+      <div><label for="cf">Forma</label><select id="cf"><option value="">Tutte</option></select></div>
+    </div>
+    <h3 class="sec">Articoli</h3>
+    <div style="overflow-x:auto"><table class="stack" id="tArt"></table></div>
+    <button class="btn ghost more" type="button" id="moreArt">Mostra altri</button>
+    <h3 class="sec">Cerniere</h3>
+    <div style="overflow-x:auto"><table class="stack" id="tCrn"></table></div>
+  </div>
+</section>
+
+<style>@media(max-width:880px){.cvwrap{order:-1}}</style>
+</main>
+<script src="esempio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

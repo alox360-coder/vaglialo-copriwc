@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VagliALO copriWC</string>
+    <string name="title_activity_main">VagliALO copriWC</string>
+    <string name="package_name">vaglialo.copriwc</string>
+    <string name="custom_url_scheme">vaglialo.copriwc</string>
+</resources>
