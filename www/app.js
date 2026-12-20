@@ -1,6 +1,7 @@
 // Vagliatore sedili WC — codice condiviso da sito, PWA e app Android (Capacitor).
 // db.json: dati pubblici con i NOSTRI codici. db-interno.json (facoltativo): corrispondenze con i fornitori.
 {
+  window.T ||= (s) => s;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const key = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -204,7 +205,7 @@
     const txt = ['Scheda vaso per individuazione sedile', `Sagoma: ${f ? (f.id === 'FU' ? 'non nota' : f.n + ' - ' + f.nome) : '—'}`,
       `X larghezza: ${$('#mx').value || '—'} cm`, `Y fori-punta: ${$('#my').value || '—'} cm`, `Z interasse fori: ${$('#mz').value || '—'} cm`,
       `Fissaggio: ${st.fix ? st.fix + ' - ' + DB.fissaggi[st.fix] : '—'}`].join('\n');
-    try { await navigator.clipboard.writeText(txt); $('#shareMsg').textContent = 'Scheda copiata.'; } catch { $('#shareMsg').textContent = txt; }
+    try { await navigator.clipboard.writeText(window.T(txt)); $('#shareMsg').textContent = 'Scheda copiata.'; } catch { $('#shareMsg').textContent = txt; }
   });
 
   // ---------- ricerca per modello ----------
@@ -297,7 +298,7 @@
     cx.clearRect(0, 0, cv.width, cv.height);
     if (!img) {
       cx.fillStyle = getComputedStyle(document.body).color; cx.globalAlpha = .45; cx.font = '28px Urbanist, sans-serif'; cx.textAlign = 'center';
-      cx.fillText('Carica una foto del vaso vista dall\'alto', cv.width / 2, cv.height / 2); cx.globalAlpha = 1;
+      cx.fillText(window.T('Carica una foto del vaso vista dall\'alto'), cv.width / 2, cv.height / 2); cx.globalAlpha = 1;
       $('#useM').disabled = true; $('#photoOut').textContent = ''; return;
     }
     cx.drawImage(img, 0, 0, cv.width, cv.height);
@@ -323,7 +324,7 @@
       cx.drawImage(img, (p[0] - LR / Z) * img.naturalWidth / cv.width, (p[1] - LR / Z) * img.naturalHeight / cv.height, (2 * LR / Z) * img.naturalWidth / cv.width, (2 * LR / Z) * img.naturalHeight / cv.height, lx - LR, ly - LR, 2 * LR, 2 * LR);
       cx.restore(); cx.strokeStyle = PCOL[drag]; cx.lineWidth = 4 * sc; cx.beginPath(); cx.arc(lx, ly, LR, 0, 7); cx.stroke();
       cx.lineWidth = 2 * sc; cx.beginPath(); cx.moveTo(lx - 14 * sc, ly); cx.lineTo(lx + 14 * sc, ly); cx.moveTo(lx, ly - 14 * sc); cx.lineTo(lx, ly + 14 * sc); cx.stroke();
-      cx.fillStyle = '#17191c'; cx.fillRect(lx - 60 * sc, ly + LR + 4 * sc, 120 * sc, 22 * sc); cx.fillStyle = PCOL[drag]; cx.fillText(PNAME[drag], lx, ly + LR + 15 * sc);
+      cx.fillStyle = '#17191c'; cx.fillRect(lx - 60 * sc, ly + LR + 4 * sc, 120 * sc, 22 * sc); cx.fillStyle = PCOL[drag]; cx.fillText(window.T(PNAME[drag]), lx, ly + LR + 15 * sc);
     }
     last = null; $('#useM').disabled = true;
     const px = { Z: dist(pts[0], pts[1]), Y: dist(mid, pts[2]), X: dist(pts[3], pts[4]) };
