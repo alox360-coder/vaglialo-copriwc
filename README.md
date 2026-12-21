@@ -4,9 +4,15 @@ App Android (e web) per trovare il **copriwater giusto** per un vaso sanitario:
 dalla **forma** del vaso, dalle **misure** prese col metro o da una **foto**.
 Di [Alesi Edilizia](https://www.alesiedilizia.com).
 
+L'app è in **italiano e inglese**: si apre nella lingua del telefono (inglese se non è italiano)
+e in fondo alla pagina c'è un pulsante per cambiare lingua.
+
+*English:* Android (and web) app to find the right toilet seat for a toilet from its shape,
+its measurements or a photo. The app opens in English on phones not set to Italian.
+
 ## Scaricare l'app
 
-- **Google Play**: in arrivo.
+- **Google Play**: in test chiuso, presto disponibile.
 - **APK da installare a mano**: nella pagina [Releases](../../releases) scarica il file
   `VagliALO-copriWC-x.y.z.apk` dell'ultima versione e aprilo sul telefono
   (Android 7 o successivo; serve consentire l'installazione da questa fonte).
@@ -16,7 +22,8 @@ Di [Alesi Edilizia](https://www.alesiedilizia.com).
 - `www/` – l'app vera e propria (HTML, CSS, JavaScript, catalogo `db.json`), funziona senza internet.
 - `android/` – il guscio Android generato con [Capacitor](https://capacitorjs.com) 8, target Android 16 (API 36).
 - `docs/` – pagine pubblicate con GitHub Pages, tra cui l'[informativa privacy](docs/privacy.html).
-- `store/` – icona, grafica e screenshot per la scheda di Google Play.
+- `store/` – icona, grafica e screenshot per la scheda di Google Play (`store/en/`: screenshot in inglese).
+- `www/i18n.js` – traduzione inglese dell'app.
 
 ## Compilare
 
